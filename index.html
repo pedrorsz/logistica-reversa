@@ -5,39 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agendamento de Logística Reversa</title>
     <style>
-        :root { --primary: #0056b3; --error: #dc3545; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7f6; padding: 20px; display: flex; justify-content: center; }
-        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
-        h2 { color: var(--primary); text-align: center; margin-bottom: 25px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
-        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        :root { --primary: #0056b3; --error: #dc3545; --success: #28a745; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; padding: 20px; display: flex; justify-content: center; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); width: 100%; max-width: 500px; }
+        h2 { color: var(--primary); text-align: center; margin-bottom: 25px; font-size: 1.5rem; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; color: #333; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 2px rgba(0,86,179,0.1); }
         .radio-group { display: flex; gap: 15px; margin-top: 5px; }
-        .radio-item { display: flex; align-items: center; gap: 5px; font-size: 14px; }
+        .radio-item { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+        .radio-item input { width: auto; cursor: pointer; }
         .hidden { display: none; }
-        .info-text { font-size: 12px; color: #666; font-style: italic; margin-top: 5px; }
-        button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s; }
-        button:disabled { background: #ccc; }
-        .msg { padding: 10px; border-radius: 4px; margin-bottom: 15px; text-align: center; display: none; }
-        .msg-error { background: #f8d7da; color: #721c24; display: block; }
-        .msg-success { background: #d4edda; color: #155724; display: block; }
+        .info-text { font-size: 12px; color: #666; font-style: italic; margin-top: 8px; line-height: 1.4; background: #f9f9f9; padding: 8px; border-left: 3px solid #ddd; }
+        button { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 20px; font-size: 16px; transition: background 0.3s; }
+        button:hover { background: #004494; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .msg { padding: 15px; border-radius: 6px; margin-bottom: 20px; text-align: center; display: none; font-size: 14px; line-height: 1.5; }
+        .msg-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; display: block; }
+        .msg-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; display: block; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Agendamento Coleta</h2>
+    <h2>Agendamento de Coleta</h2>
     <div id="statusMsg" class="msg"></div>
     
     <form id="formAgendamento">
         <div class="form-group">
             <label>E-mail do Solicitante*</label>
-            <input type="email" id="email" required placeholder="exemplo@empresa.com">
+            <input type="email" id="email" required placeholder="Para onde enviaremos a confirmação">
         </div>
 
         <div class="form-group">
             <label>SITE ID*</label>
-            <input type="text" id="siteId" required placeholder="Ex: SR-SPAA32">
+            <input type="text" id="siteId" required placeholder="Ex: SR-SPAA32" style="text-transform: uppercase;">
         </div>
 
         <div class="form-group">
@@ -52,7 +55,7 @@
 
         <div class="form-group">
             <label>Contato da Equipe (DDD + Número)*</label>
-            <input type="tel" id="contato" required pattern="[0-9]{10,}" title="Mínimo 10 dígitos numéricos">
+            <input type="tel" id="contato" required placeholder="Apenas números (mínimo 10)" pattern="[0-9]{10,}">
         </div>
 
         <div class="form-group">
@@ -75,21 +78,21 @@
                 <label class="radio-item"><input type="radio" name="grua" value="Sim"> Sim</label>
                 <label class="radio-item"><input type="radio" name="grua" value="Não"> Não</label>
             </div>
-            <p class="info-text">(normalmente utilizado para coleta das AIR 1641 que pesam 120KG)</p>
+            <p class="info-text">Nota: Normalmente utilizado para coleta das AIR 1641 que pesam 120KG.</p>
         </div>
 
         <div class="form-group">
             <label>Melhor horário para coleta*</label>
             <select id="horario" required>
-                <option value="">Selecione...</option>
+                <option value="">Selecione um período...</option>
                 <option value="Manhã">Período da manhã (antes das 12:00)</option>
                 <option value="Tarde">Período da tarde (após 12:00)</option>
             </select>
         </div>
 
         <div class="form-group">
-            <label>Observações (Obs:)</label>
-            <textarea id="obs" rows="3"></textarea>
+            <label>Observações (Opcional)</label>
+            <textarea id="obs" rows="3" placeholder="Informações adicionais para a equipe de coleta"></textarea>
         </div>
 
         <button type="submit" id="btnEnviar">Agendar Coleta</button>
@@ -97,13 +100,13 @@
 </div>
 
 <script>
-    const SCRIPT_URL = https://script.google.com/macros/s/AKfycbynPgTZMT-a3UglqN3WQBgxzWpevqFLcAQzGZcPKGuzYXbZ-Z8OnEbjsiflq1xmp75-/exec;
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKztCQbZNfSJM80sy2tDS0Zn7SmgkKtkJGL9rtqbV7f1zRE3UadUPNCJHCyTxwsI7x/exec';
 
     function toggleGrua(show) {
         const div = document.getElementById('campoGrua');
-        const inputSim = div.querySelector('input[value="Sim"]');
+        const inputs = div.querySelectorAll('input[name="grua"]');
         div.classList.toggle('hidden', !show);
-        inputSim.required = show;
+        inputs.forEach(input => input.required = show);
     }
 
     document.getElementById('formAgendamento').addEventListener('submit', function(e) {
@@ -112,36 +115,39 @@
         const msgDiv = document.getElementById('statusMsg');
         
         btn.disabled = true;
-        btn.innerText = "Processando...";
-        msgDiv.className = "msg";
-        msgDiv.innerText = "";
+        btn.innerText = "Processando agendamento...";
+        msgDiv.style.display = "none";
 
         const payload = {
             email: document.getElementById('email').value,
-            siteId: document.getElementById('siteId').value,
+            siteId: document.getElementById('siteId').value.trim().toUpperCase(),
             dataAgendamento: document.getElementById('dataAgendamento').value,
             chefe: document.getElementById('chefe').value,
             contato: document.getElementById('contato').value,
             supplier: document.getElementById('supplier').value,
             tipo: document.querySelector('input[name="tipo"]:checked').value,
-            grua: document.querySelector('input[name="grua"]:checked')?.value || "N/A",
+            grua: document.querySelector('input[name="grua"]:checked')?.value || "Não",
             horario: document.getElementById('horario').value,
             obs: document.getElementById('obs').value
         };
 
         fetch(SCRIPT_URL, {
             method: 'POST',
-            mode: 'no-cors', // Necessário para Google Apps Script em alguns casos
+            mode: 'no-cors', // Importante para evitar erros de CORS Cross-Domain do Google
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         })
         .then(() => {
-            msgDiv.innerText = "Solicitação enviada! Verifique seu e-mail em instantes para a confirmação.";
+            // Como o Google no-cors não retorna o JSON para o JS por segurança, 
+            // assumimos sucesso se a requisição não falhar na rede
+            msgDiv.innerText = "Solicitação enviada com sucesso! Em instantes você receberá um e-mail confirmando se o agendamento foi aprovado ou se há pendências.";
             msgDiv.className = "msg msg-success";
             document.getElementById('formAgendamento').reset();
             toggleGrua(false);
+            window.scrollTo(0, 0);
         })
         .catch(err => {
-            msgDiv.innerText = "Erro ao conectar com o servidor.";
+            msgDiv.innerText = "Ocorreu um erro técnico ao tentar enviar. Por favor, tente novamente.";
             msgDiv.className = "msg msg-error";
         })
         .finally(() => {
